@@ -88,3 +88,42 @@ export function Services() {
   );
 }
 
+export function Steps() {
+  return (
+    <section className="relative isolate overflow-hidden bg-black pb-[90px] pt-[90px] xl:pb-[110px] xl:pt-[170px]">
+      <div aria-hidden className="absolute left-1/2 top-[30%] -z-10 w-[1100px] max-w-none -translate-x-1/2 opacity-[0.07] [filter:hue-rotate(-8deg)_saturate(.6)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/globe-orbit.svg" alt="" className="w-full" />
+      </div>
+      <Container>
+        <SectionHead
+          badge="How does SMM Panel Work?"
+          title={<>Want To Start Placing Orders On Our Panel? <br /><Hl>Follow These Easy Steps.</Hl></>}
+          titleClass="xl:text-[1.5rem]"
+        />
+        <Stagger className="mx-auto mt-12 grid max-w-[1400px] gap-x-[78px] gap-y-8 pl-4 md:grid-cols-2 xl:mt-16">
+          {steps.map((s) => (
+            <StaggerItem key={s.n}>
+              <div className="group relative h-full rounded-xl transition-all duration-500 hover:-translate-y-1.5">
+                <span className="absolute -left-4 top-8 z-10 grid h-8 min-w-8 place-items-center rounded-[4px] bg-gradient-to-b from-[#ff9d52] to-[#f46a12] px-1.5 font-heading text-[12px] font-bold text-white shadow-[0_6px_18px_rgba(255,122,26,0.5)]">{s.n}</span>
+                <div aria-hidden className="absolute inset-0 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#211c1b] to-[#0f0c0c] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] transition-all duration-500 group-hover:border-[#ff7a1a]/50 group-hover:shadow-[0_20px_50px_-20px_rgba(255,122,26,0.5)]">
+                  <div className="absolute inset-0 bg-[url('/images/sparkle-pattern.svg')] bg-[length:700px] opacity-60" />
+                </div>
+                <div className="relative p-8 xl:p-10">
+                  <h3 className="text-[clamp(1.1rem,1.3vw,1.3rem)] font-semibold text-white">{s.title}</h3>
+                  <p className="mt-3 max-w-[470px] text-[13.5px] leading-relaxed text-white/80">{s.text}</p>
+                  <Button size="sm" variant={s.primary ? "default" : "outline"} className="mt-6">
+                    {s.primary && <Lock className="size-3.5" />}{s.cta}
+                  </Button>
+                </div>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <Reveal className="mt-12 flex justify-center">
+          <Button>Get Started <ArrowUpRight className="size-4" /></Button>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
