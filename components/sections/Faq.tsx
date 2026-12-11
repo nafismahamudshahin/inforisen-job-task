@@ -100,3 +100,31 @@ export function Blog() {
   );
 }
 
+const rowA: PayKey[] = ["visa", "mastercard", "amex", "unionpay", "bkash", "nagad", "rocket", "upay", "okwallet", "tap", "islamic", "cellfin", "mtb", "digitech", "dmoney", "mcash"];
+const rowB: PayKey[] = ["visa", "mastercard", "amex", "qr", "unionpay", "rocket", "okwallet", "bkash", "tap", "meghna", "nagad", "mcash", "upay", "cellfin"];
+
+export function PayWith() {
+  return (
+    <section className="bg-black pb-[100px] pt-[60px]">
+      <Container className="space-y-16">
+        <Reveal className="relative rounded-xl border border-[#ff7a1a]/60 p-4 pt-6 sm:p-6">
+          <div className="absolute -top-7 left-6 flex items-end gap-2 bg-black px-3">
+            <span className="mb-1 text-[11px] font-semibold text-white">Verified by</span>
+            <span className="font-sans text-[34px] font-black italic leading-none text-[#6a35d9]">Pay<span className="text-[#9a6bff]">Station</span></span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {rowA.map((k, i) => <PayTile key={k + i} k={k} />)}
+          </div>
+        </Reveal>
+        <Reveal className="relative rounded-xl border border-[#ff7a1a]/60 p-4 pt-6 sm:p-6">
+          <div className="absolute -top-8 left-6">
+            <Image src="/images/pay-eps.png" alt="Pay With EPS" width={410} height={108} className="h-[54px] w-auto" />
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+            {rowB.map((k, i) => <PayTile key={k + i} k={k} />)}
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
