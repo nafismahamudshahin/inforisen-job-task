@@ -161,3 +161,47 @@ function Flag({ kind }: { kind: "us" | "in" | "bd" | "gb" }) {
   );
 }
 
+export function Countries() {
+  const left = [countries[0], countries[2]];
+  const right = [countries[1], countries[3]];
+  const Card = ({ c, side }: { c: (typeof countries)[number]; side: "l" | "r" }) => (
+    <Reveal x={side === "l" ? -40 : 40} y={0} className="relative">
+      <div className="relative rounded-lg border border-white/15 bg-gradient-to-br from-[#171210] to-[#0a0807] p-7 transition-all duration-500 hover:border-[#ff7a1a]/70 hover:shadow-[0_20px_50px_-20px_rgba(255,122,26,0.55)] xl:min-h-[200px] xl:p-10">
+        <span aria-hidden className={cn("pointer-events-none absolute inset-y-[-10px] w-[30px] border-[#ff7a1a]", side === "l" ? "-right-[10px] rounded-r-[26px] border-y-[3px] border-r-[3px] border-l-0" : "-left-[10px] rounded-l-[26px] border-y-[3px] border-l-[3px] border-r-0")} />
+        <h3 className="text-[16px] font-bold text-[#ff8a2a] xl:text-[18px]">{c.title}</h3>
+        <p className="mt-3 text-[13px] leading-[1.7] text-white/90 xl:text-[14px]">{c.text}</p>
+        {/* connector + dot on the centre line (desktop only) */}
+        <span aria-hidden className={cn("pointer-events-none absolute top-1/2 hidden h-0 w-[88px] border-t border-dashed border-white/30 md:block", side === "l" ? "left-full ml-[12px]" : "right-full mr-[12px]")} />
+        <span aria-hidden className={cn("pointer-events-none absolute top-1/2 hidden size-[14px] -translate-y-1/2 rounded-full bg-[#ff7a1a] shadow-[0_0_16px_#ff7a1a] md:block", side === "l" ? "-right-[109px]" : "-left-[109px]")} />
+      </div>
+    </Reveal>
+  );
+  return (
+    <section className="relative isolate overflow-hidden bg-black py-[70px] xl:py-[110px]">
+      <div aria-hidden className="absolute -left-40 top-0 -z-10 size-[600px] rounded-full bg-[#ff7a1a]/15 blur-[150px]" />
+      <div aria-hidden className="absolute -right-40 bottom-20 -z-10 size-[600px] rounded-full bg-[#ff7a1a]/12 blur-[150px]" />
+      <Container>
+        <SectionHead
+          badge="SMM Panel Provider"
+          title={<>Best SMM Panel Provider <Hl>By Countries</Hl></>}
+          sub="The best SMM panel provider by country varies based on specific needs and preferences, but several stand out in key regions"
+          subClass="max-w-[520px]"
+        />
+        <div className="relative mt-14 grid gap-6 md:grid-cols-2 md:gap-x-[205px] md:gap-y-0 xl:mt-[90px]">
+          <div aria-hidden className="absolute bottom-0 left-1/2 top-0 hidden w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#ff7a1a]/80 to-transparent md:block" />
+          <div className="flex flex-col gap-6 md:gap-[60px]">{left.map((c) => <Card key={c.title} c={c} side="l" />)}</div>
+          <div className="flex flex-col gap-6 md:mt-[170px] md:gap-[60px]">{right.map((c) => <Card key={c.title} c={c} side="r" />)}</div>
+        </div>
+
+        <Reveal className="mx-auto mt-16 max-w-[800px] rounded-xl border border-white/10 bg-white/[0.04] px-6 py-5 text-center backdrop-blur xl:mt-[110px]">
+          <p className="text-[12px] leading-relaxed text-white/90 xl:text-[13px]">
+            These providers excel in their respective countries by offering tailored solutions, understanding local dynamics, and delivering results that meet the unique needs of businesses and individuals in the <span className="font-semibold text-[#ff8a2a]">UK, USA, India, and Bangladesh.</span>
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            {(["us", "in", "bd", "gb"] as const).map((f) => <motion.div key={f} whileHover={{ y: -5, scale: 1.05 }}><Flag kind={f} /></motion.div>)}
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
