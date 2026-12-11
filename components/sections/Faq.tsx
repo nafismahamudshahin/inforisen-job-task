@@ -41,3 +41,62 @@ export function Faq() {
     </section>
   );
 }
+
+function BlogArt({ kind }: { kind: string }) {
+  if (kind === "brain")
+    return (
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,#7f6bff_0%,#5b78e8_35%,#c4a7ff_75%,#e9c9ff_100%)]">
+        <div className="absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-[45%_55%_50%_50%] bg-[radial-gradient(circle_at_35%_30%,#fff,#9bb6ff_45%,#5b4bff_100%)] shadow-[0_0_60px_rgba(150,170,255,0.9)]" />
+      </div>
+    );
+  if (kind === "cubes")
+    return (
+      <div className="absolute inset-0 bg-gradient-to-br from-[#ece0ff] via-[#f6dcee] to-[#e6dcff]">
+        <div className="absolute inset-0 flex items-center justify-center gap-4">
+          {["#ff8fc4", "#d8c9ff", "#ffb5a0"].map((c, i) => <span key={i} style={{ background: c }} className="size-16 rounded-2xl shadow-[0_14px_30px_rgba(160,100,200,0.4)]" />)}
+        </div>
+      </div>
+    );
+  return (
+    <div className="absolute inset-0 bg-[linear-gradient(160deg,#a56dff_0%,#6b57e6_40%,#15112e_100%)]">
+      <svg viewBox="0 0 100 100" className="absolute left-1/2 top-1/2 size-28 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_30px_rgba(160,140,255,0.9)]">
+        <polygon points="50,6 82,52 50,70 18,52" fill="#b9b2ff" /><polygon points="50,6 50,70 18,52" fill="#8f86f0" /><polygon points="50,78 82,58 50,96 18,58" fill="#6f66d8" />
+      </svg>
+    </div>
+  );
+}
+
+export function Blog() {
+  return (
+    <section id="blog" className="relative bg-black pb-[40px] pt-[70px] xl:pt-[100px]">
+      <Container>
+        <SectionHead
+          badge="Our Blogs"
+          title={<>Recently Posted <Hl>Blog</Hl></>}
+          sub="This section addresses frequently asked questions to help you better understand our services, timelines, and how we deliver consistent, high-quality results."
+          className="mx-auto max-w-[640px]"
+        />
+        <Stagger className="mt-12 grid gap-7 md:grid-cols-3">
+          {posts.map((p) => (
+            <StaggerItem key={p.title}>
+              <article className="group cursor-pointer">
+                <div className="relative h-[250px] overflow-hidden rounded-xl xl:h-[330px]">
+                  <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110"><BlogArt kind={p.kind} /></div>
+                  <span className="absolute bottom-3 right-3 rounded-md bg-white px-3 py-1 text-[10px] font-semibold text-[#f46a12]">{p.tag}</span>
+                </div>
+                <p className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-[#ff8a2a]"><Calendar className="size-3" />{p.date}</p>
+                <h3 className="mt-2 text-[17px] font-bold leading-snug text-white transition-colors group-hover:text-[#ff8a2a] xl:text-[20px]">{p.title}</h3>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-white/70 xl:text-[14px]">{p.text}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-[#ff8a2a]">Read More <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+              </article>
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <Reveal className="mt-12 flex justify-center">
+          <Button>View Our All Blog Post <ArrowUpRight className="size-4" /></Button>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
