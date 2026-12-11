@@ -1,30 +1,20 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+import "@fontsource-variable/fredoka";
+import "@fontsource-variable/hanken-grotesk";
+import "./globals.css";
 
-import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+export const metadata: Metadata = {
+  title: "Inforisen – World's Best & Cheapest SMM Panel Services Provider",
+  description:
+    "Inforisen is the #1 global growth platform for cheap SMM panel services. Followers, likes, views and more across every social platform.",
+};
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
-    >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+    <html lang="en" className="dark antialiased">
+      <body className="min-h-screen overflow-x-clip bg-black text-white">{children}</body>
     </html>
-  )
+  );
 }
